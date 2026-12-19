@@ -1,0 +1,7 @@
+$kind: collection
+description: CRUD and filtering tests for the EventHub Django REST Framework API. Set categoryId and organizerId to IDs that exist in your database before running.
+variables:
+  baseUrl: http://127.0.0.1:8000
+  categoryId: "1"
+  organizerId: "1"
+  eventId: ""

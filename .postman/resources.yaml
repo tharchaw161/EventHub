@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 0a86564a-d0a7-49ba-8b82-72b8df80e8cf
+
+cloudResources:
+  collections:
+    ../postman/collections/EventHub API Tests: e6c91297-5818-45cd-a066-c831082165b5
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

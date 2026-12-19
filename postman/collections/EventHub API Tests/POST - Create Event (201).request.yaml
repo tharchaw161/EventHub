@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/events/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Python Backend Workshop",
+      "description": "Learn Python and Django REST Framework",
+      "category": {{categoryId}},
+      "organizer": {{organizerId}},
+      "price": "40.00",
+      "max_capacity": 50,
+      "start_date": "2027-01-15T10:00:00+07:00",
+      "location": "Bangkok",
+      "is_active": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201 Created', function () { pm.response.to.have.status(201); });
+      if (pm.response.code === 201) {
+        const data = pm.response.json();
+        pm.collectionVariables.set('eventId', data.id);
+        pm.test('Created event has an ID', function () { pm.expect(data.id).to.exist; });
+      }
+    language: text/javascript
+order: 2000
